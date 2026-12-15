@@ -5,50 +5,96 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b50">
-<title>Savo Global Learning</title>
+<title>Savo | English Learning</title>
 
 <style>
+:root {
+  --navy:#102b50;
+  --blue:#17638c;
+  --cyan:#55c5ed;
+  --bg:#f4f7fb;
+  --muted:#718096;
+  --green:#16845a;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172b46}
-header{background:#102b50;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:#172b46;
+  line-height:1.6;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
 .logo{font-size:24px;font-weight:bold;letter-spacing:2px}
-.logo span{color:#55c5ed}
-nav a{color:white;text-decoration:none;margin-left:16px;font-size:13px}
-.hero{background:linear-gradient(130deg,#102b50,#17638c);color:white;padding:55px 7%}
-.hero h1{font-size:clamp(28px,5vw,43px);max-width:600px;margin-bottom:15px}
-.hero p{line-height:1.7;color:#d9eaf5;max-width:550px;margin-bottom:20px}
-button{cursor:pointer;border:0;border-radius:8px;padding:12px 17px;font-weight:bold}
-.primary{background:#55c5ed;color:#102b50}
-main{max-width:950px;margin:auto;padding:35px 5%}
-h2{margin-bottom:10px}
-.muted{color:#718096;font-size:14px;line-height:1.6}
-.course-card,.lesson-card,.lesson-content,.quiz,.progress-card{background:white;border:1px solid #e3eaf1;border-radius:12px;padding:20px;margin-top:18px}
-.course-card h3{margin:12px 0}
-.course-card p{margin:10px 0 17px}
-.tag{font-size:12px;color:#1685ae;font-weight:bold}
-#coursePage{display:none}
-.back{background:#e6edf5;color:#173452;margin-bottom:20px}
-.progress-track{height:9px;background:#e8edf3;border-radius:10px;margin:12px 0;overflow:hidden}
-.progress-fill{height:100%;width:0;background:#22a477;transition:width .3s}
-.lesson-content h3{margin:18px 0 10px}
-.lesson-content p{line-height:1.7;margin:9px 0}
-.example{background:#eef7fc;border-left:4px solid #55c5ed;padding:14px;border-radius:6px;margin:12px 0;line-height:1.8}
-.question{padding:15px 0;border-bottom:1px solid #e5eaf0}
-.question p{font-weight:bold;margin-bottom:10px}
-.answer{display:block;width:100%;text-align:left;background:#f1f4f8;color:#173452;margin:7px 0}
-.answer:disabled{opacity:.8;cursor:default}
-.answer.correct{background:#d8f5e7;color:#17643e}
-.answer.wrong{background:#fde2e2;color:#922d2d}
-.feedback{font-size:13px;margin-top:8px}
-#result{margin-top:18px;font-weight:bold;line-height:1.7}
-.secondary{background:#102b50;color:white;margin-top:15px}
-footer{background:#102b50;color:white;text-align:center;padding:25px;font-size:13px;line-height:1.8}
-[hidden]{display:none!important}
-@media(max-width:520px){
- header{padding:16px 5%}
- nav a{margin-left:8px;font-size:11px}
- .hero{padding:42px 6%}
- main{padding:28px 5%}
+.logo span{color:var(--cyan)}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:13px}
+.hero{
+  background:linear-gradient(130deg,var(--navy),var(--blue));
+  color:white;padding:48px 7%;
+}
+.hero h1{font-size:clamp(28px,5vw,43px);margin-bottom:12px}
+.hero p{max-width:620px;color:#d9eaf5}
+main{max-width:1050px;margin:auto;padding:32px 5%}
+button{border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer}
+.primary{background:var(--cyan);color:var(--navy)}
+.dark{background:var(--navy);color:white}
+.light{background:#e8eef5;color:var(--navy)}
+.card{
+  background:white;border:1px solid #e3eaf1;
+  border-radius:13px;padding:20px;margin:16px 0;
+}
+.muted{color:var(--muted);font-size:14px}
+.tag{color:#1685ae;font-size:12px;font-weight:bold;letter-spacing:.5px}
+h2{margin:8px 0}
+h3{margin:12px 0}
+.progress{
+  height:9px;background:#e8edf3;border-radius:20px;
+  overflow:hidden;margin:12px 0;
+}
+.fill{height:100%;background:var(--green);width:0;transition:.3s}
+.lesson-item{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;border:1px solid #e4eaf1;background:white;
+  border-radius:10px;padding:15px;margin-top:10px;
+}
+.lesson-item small{color:var(--muted)}
+.lesson-body{line-height:1.8}
+.lesson-body p{margin:12px 0}
+.example{
+  background:#eef7fc;border-left:4px solid var(--cyan);
+  padding:15px;border-radius:7px;margin:15px 0;
+}
+.example strong{color:#164e75}
+.note{
+  background:#fff8e7;border-left:4px solid #e6b64c;
+  padding:13px;margin:15px 0;border-radius:5px;
+}
+.options{display:grid;gap:9px;margin:12px 0}
+.option{
+  width:100%;text-align:left;background:#f0f4f8;color:#173452;
+}
+.option:disabled{opacity:1;cursor:default}
+.option.correct{background:#d8f5e7;color:#17643e}
+.option.wrong{background:#fde2e2;color:#922d2d}
+.feedback{font-size:14px;margin:8px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#learning,#evaluation{display:none}
+footer{
+  background:var(--navy);color:white;text-align:center;
+  padding:25px;font-size:13px;
+}
+@media(max-width:550px){
+  header{padding:15px 5%}
+  nav a{font-size:11px;margin-left:8px}
+  main{padding:24px 4%}
+  .hero{padding:40px 6%}
+  .lesson-item{align-items:flex-start}
 }
 </style>
 </head>
@@ -56,219 +102,532 @@ footer{background:#102b50;color:white;text-align:center;padding:25px;font-size:1
 <body>
 
 <header>
- <div class="logo">SAVO<span>.</span></div>
- <nav>
-  <a href="#home" onclick="showHome()">Accueil</a>
-  <a href="#courses" onclick="showHome()">Cours</a>
- </nav>
+  <div class="logo">SAVO<span>.</span></div>
+  <nav>
+    <a href="#" onclick="home();return false">Accueil</a>
+    <a href="#program" onclick="home();return false">Formation</a>
+  </nav>
 </header>
 
-<section class="hero" id="home">
- <h1>Learn without limits. Grow without borders.</h1>
- <p>Découvrez de nouvelles connaissances, développez vos compétences et construisez votre avenir avec Savo Global Learning.</p>
- <button class="primary" onclick="openCourse()">Commencer à apprendre</button>
+<section class="hero" id="hero">
+  <span class="tag" style="color:#a8e9ff">SAVO GLOBAL LEARNING</span>
+  <h1>Learn without limits.<br>Grow without borders.</h1>
+  <p>Des connaissances solides. Des compétences réelles.
+  Un apprentissage accessible à tous.</p>
 </section>
 
-<main id="homePage">
- <h2>Nos formations</h2>
- <p class="muted">Choisissez un parcours pour développer vos connaissances.</p>
+<main>
 
- <article class="course-card">
-  <div style="font-size:32px">🌎</div>
-  <span class="tag">LANGUES · DÉBUTANT</span>
-  <h3>English for Beginners</h3>
-  <p class="muted">Apprenez les bases de l'anglais avec des leçons progressives et des exercices interactifs.</p>
-  <div class="progress-track">
-   <div class="progress-fill" id="homeProgress"></div>
-  </div>
-  <p class="muted" id="homeProgressText">Progression : 0%</p>
-  <button class="secondary" onclick="openCourse()">Accéder au cours</button>
- </article>
-</main>
+<!-- HOME -->
 
-<main id="coursePage">
- <button class="back" onclick="showHome()">← Retour aux formations</button>
+<section id="home">
+  <span class="tag">LANGUAGE LEARNING</span>
+  <h2>English for Beginners — A1</h2>
+  <p class="muted">
+    Un parcours progressif pour développer tes premières
+    compétences en communication anglaise.
+  </p>
 
- <span class="tag">PARCOURS D'ANGLAIS</span>
- <h2 style="margin-top:10px">English for Beginners 🇬🇧</h2>
- <p class="muted">Module 1 : Basic English</p>
-
- <div class="progress-card">
-  <strong>Ta progression</strong>
-  <div class="progress-track">
-   <div class="progress-fill" id="courseProgress"></div>
-  </div>
-  <p class="muted" id="courseProgressText">0% terminé</p>
- </div>
-
- <section class="lesson-card">
-  <span class="tag">LEÇON 01 · DISPONIBLE</span>
-  <h3 style="margin:10px 0">Introducing yourself</h3>
-  <p class="muted">Apprends à saluer une personne et à te présenter en anglais.</p>
- </section>
-
- <section class="lesson-content">
-  <h3>1. Greetings — Les salutations</h3>
-  <p>Voici quelques expressions essentielles pour commencer une conversation.</p>
-
-  <div class="example">
-   <strong>Hello!</strong> — Bonjour !<br>
-   <strong>Good morning!</strong> — Bonjour (le matin).<br>
-   <strong>Good afternoon!</strong> — Bonjour (l'après-midi).<br>
-   <strong>Good evening!</strong> — Bonsoir.<br>
-   <strong>Goodbye!</strong> — Au revoir.
+  <div class="card">
+    <h3>Ton parcours d'apprentissage</h3>
+    <p class="muted" id="progressText">0 leçon validée sur 3</p>
+    <div class="progress"><div class="fill" id="progressFill"></div></div>
+    <strong id="progressPercent">0%</strong>
   </div>
 
-  <h3>2. Introducing yourself — Se présenter</h3>
-  <p>Pour dire ton nom, tu peux utiliser cette expression :</p>
+  <h3>Module 01 — Building the Foundations</h3>
+  <p class="muted">Les fondations de la communication anglaise.</p>
 
-  <div class="example">
-   <strong>My name is Louis.</strong><br>
-   Je m'appelle Louis.<br><br>
-   <strong>I am from Haiti.</strong><br>
-   Je viens d'Haïti.<br><br>
-   <strong>Nice to meet you!</strong><br>
-   Enchanté(e) !
+  <div id="lessonList"></div>
+
+  <div class="card">
+    <span class="tag">OBJECTIF DU MODULE</span>
+    <h3>What will you learn?</h3>
+    <p class="muted">
+      À la fin du module, tu pourras saluer quelqu'un,
+      te présenter, donner des informations personnelles
+      et utiliser les nombres et les expressions temporelles
+      les plus courantes.
+    </p>
+  </div>
+</section>
+
+<!-- LEARNING -->
+
+<section id="learning">
+  <button class="light" onclick="home()">← Retour au programme</button>
+  <div class="card">
+    <span class="tag" id="lessonTag"></span>
+    <h2 id="lessonTitle"></h2>
+    <p class="muted" id="lessonObjective"></p>
   </div>
 
-  <h3>3. Everyday conversation</h3>
-  <div class="example">
-   <strong>Question:</strong> How are you?<br>
-   Comment vas-tu ?<br><br>
-   <strong>Answer:</strong> I'm fine, thank you.<br>
-   Je vais bien, merci.
-  </div>
- </section>
+  <div class="card lesson-body" id="lessonContent"></div>
 
- <section class="quiz">
-  <span class="tag">ÉVALUATION</span>
-  <h3 style="margin:10px 0">Test your knowledge!</h3>
-  <p class="muted">Réponds aux trois questions pour vérifier tes connaissances.</p>
-
-  <div class="question" data-done="false">
-   <p>1. Que signifie « Good morning » ?</p>
-   <button class="answer" onclick="answer(this,true)">Bonjour (le matin)</button>
-   <button class="answer" onclick="answer(this,false)">Bonne nuit</button>
-   <button class="answer" onclick="answer(this,false)">Au revoir</button>
-   <div class="feedback"></div>
+  <div class="card">
+    <span class="tag">KNOWLEDGE CHECK</span>
+    <h3>Test your understanding</h3>
+    <p class="muted">Réponds aux questions et lis les explications après chaque réponse.</p>
+    <div id="questions"></div>
+    <div id="quizResult" aria-live="polite"></div>
+    <button class="dark" id="retry" onclick="retryQuiz()" hidden>Recommencer</button>
   </div>
 
-  <div class="question" data-done="false">
-   <p>2. Comment dit-on « Je m'appelle Louis » ?</p>
-   <button class="answer" onclick="answer(this,false)">I am fine.</button>
-   <button class="answer" onclick="answer(this,true)">My name is Louis.</button>
-   <button class="answer" onclick="answer(this,false)">Good morning.</button>
-   <div class="feedback"></div>
+  <div class="actions">
+    <button class="light" onclick="previousLesson()">Leçon précédente</button>
+    <button class="primary" onclick="nextLesson()">Leçon suivante →</button>
   </div>
+</section>
 
-  <div class="question" data-done="false">
-   <p>3. Quelle réponse convient à « How are you? »</p>
-   <button class="answer" onclick="answer(this,false)">Goodbye!</button>
-   <button class="answer" onclick="answer(this,true)">I'm fine, thank you.</button>
-   <button class="answer" onclick="answer(this,false)">My name is Louis.</button>
-   <div class="feedback"></div>
+<!-- EVALUATION -->
+
+<section id="evaluation">
+  <button class="light" onclick="home()">← Retour</button>
+  <div class="card">
+    <span class="tag">MODULE ASSESSMENT</span>
+    <h2>Module 01 — Final Evaluation</h2>
+    <p class="muted">
+      Une évaluation finale pour vérifier les connaissances
+      acquises dans les trois leçons.
+    </p>
+    <div id="finalQuestions"></div>
+    <div id="finalResult" aria-live="polite"></div>
+    <button class="dark" id="finalRetry" onclick="startFinal()" hidden>Recommencer l'évaluation</button>
   </div>
+</section>
 
-  <div id="result" aria-live="polite"></div>
-  <button class="secondary" id="restart" onclick="restartQuiz()" hidden>Recommencer le quiz</button>
- </section>
 </main>
 
 <footer>
- <strong>SAVO GLOBAL LEARNING</strong><br>
- Education without borders.<br>
- © 2026 Savo. Tous droits réservés.
+  <strong>SAVO GLOBAL LEARNING</strong><br>
+  Education without borders.<br>
+  © 2026 Savo
 </footer>
 
 <script>
-let score = 0;
-let answered = 0;
+const lessons = [
+{
+ title:"Greetings and Introductions",
+ objective:"Saluer une personne, engager une conversation et se présenter.",
+ content:`
+ <h3>1. Formal and informal greetings</h3>
+ <p>Les salutations permettent de commencer une conversation.
+ Certaines expressions sont adaptées aux situations formelles,
+ d'autres aux échanges entre amis.</p>
+ <div class="example">
+ <strong>Hello!</strong> — Bonjour !<br>
+ <strong>Hi!</strong> — Salut !<br>
+ <strong>Good morning!</strong> — Bonjour (le matin).<br>
+ <strong>Good afternoon!</strong> — Bonjour (l'après-midi).<br>
+ <strong>Good evening!</strong> — Bonsoir.<br>
+ <strong>Goodbye!</strong> — Au revoir.
+ </div>
+ <h3>2. Introducing yourself</h3>
+ <p>Pour te présenter, tu peux employer ces expressions :</p>
+ <div class="example">
+ <strong>My name is Daniel.</strong><br>
+ Je m'appelle Daniel.<br><br>
+ <strong>I am from Haiti.</strong><br>
+ Je viens d'Haïti.<br><br>
+ <strong>Nice to meet you.</strong><br>
+ Enchanté(e).
+ </div>
+ <h3>3. Asking about someone</h3>
+ <div class="example">
+ <strong>What's your name?</strong> — Comment t'appelles-tu ?<br>
+ <strong>Where are you from?</strong> — D'où viens-tu ?<br>
+ <strong>How are you?</strong> — Comment vas-tu ?<br>
+ <strong>I'm fine, thank you.</strong> — Je vais bien, merci.
+ </div>
+ <h3>4. Short conversation</h3>
+ <div class="example">
+ <strong>Anna:</strong> Hello! What's your name?<br>
+ <strong>David:</strong> Hi! My name is David.<br>
+ <strong>Anna:</strong> Where are you from?<br>
+ <strong>David:</strong> I'm from Haiti.<br>
+ <strong>Anna:</strong> Nice to meet you!<br>
+ <strong>David:</strong> Nice to meet you too!
+ </div>
+ <h3>5. Practice</h3>
+ <p>Lis le dialogue à voix haute. Essaie ensuite de remplacer
+ le nom et le pays par tes propres informations.</p>
+ `,
+ questions:[
+  {q:"Which expression is a formal morning greeting?",
+   a:["Good night","Good morning","See you later"],correct:1,
+   why:"Good morning est la salutation utilisée le matin."},
+  {q:"How do you ask someone's name?",
+   a:["Where are you?","How old are you?","What's your name?"],correct:2,
+   why:"What's your name? signifie Comment t'appelles-tu ?"},
+  {q:"Complete: I ___ from Haiti.",
+   a:["am","is","are"],correct:0,
+   why:"Avec le sujet I, on utilise am."},
+  {q:"What does Nice to meet you mean?",
+   a:["À demain","Enchanté(e)","Bonne nuit"],correct:1,
+   why:"Nice to meet you est une formule de présentation."}
+ ]
+},
+{
+ title:"Personal Information",
+ objective:"Donner des informations personnelles et utiliser correctement le verbe to be.",
+ content:`
+ <h3>1. Personal information</h3>
+ <p>Personal information désigne les informations qui permettent
+ de parler de soi.</p>
+ <div class="example">
+ <strong>Name:</strong> My name is Sarah. — Mon nom est Sarah.<br>
+ <strong>Age:</strong> I am 18 years old. — J'ai 18 ans.<br>
+ <strong>Country:</strong> I am from Haiti. — Je viens d'Haïti.<br>
+ <strong>Nationality:</strong> I am Haitian. — Je suis haïtien(ne).
+ </div>
+ <h3>2. Personal pronouns</h3>
+ <div class="example">
+ I = Je<br>
+ You = Tu / Vous<br>
+ He = Il<br>
+ She = Elle<br>
+ It = Il / Elle (objet ou animal)<br>
+ We = Nous<br>
+ They = Ils / Elles
+ </div>
+ <h3>3. The verb TO BE</h3>
+ <p>Le verbe to be signifie être. C'est un verbe fondamental
+ de la langue anglaise.</p>
+ <div class="example">
+ I am — Je suis<br>
+ You are — Tu es<br>
+ He is — Il est<br>
+ She is — Elle est<br>
+ It is — C'est / Il est<br>
+ We are — Nous sommes<br>
+ They are — Ils sont
+ </div>
+ <h3>4. Negative sentences</h3>
+ <div class="example">
+ I am not tired. — Je ne suis pas fatigué.<br>
+ She is not a teacher. — Elle n'est pas enseignante.<br>
+ They are not students. — Ils ne sont pas étudiants.
+ </div>
+ <h3>5. Questions with TO BE</h3>
+ <p>Pour poser une question, on place généralement le verbe
+ avant le sujet.</p>
+ <div class="example">
+ Are you a student? — Es-tu étudiant ?<br>
+ Is she Haitian? — Est-elle haïtienne ?<br>
+ Are they friends? — Sont-ils amis ?
+ </div>
+ <div class="note">
+ <strong>Attention :</strong> En anglais, on dit
+ "I am 18 years old", et non "I have 18 years".
+ </div>
+ <h3>6. Practice</h3>
+ <p>Présente-toi en utilisant ton nom, ton pays et ton statut
+ d'apprenant.</p>
+ `,
+ questions:[
+  {q:"Choose the correct sentence.",
+   a:["I is a student.","I am a student.","I are a student."],correct:1,
+   why:"I s'accompagne du verbe am."},
+  {q:"Complete: She ___ Haitian.",
+   a:["are","am","is"],correct:2,
+   why:"She s'accompagne du verbe is."},
+  {q:"What is the negative form of 'They are students'?",
+   a:["They not are students.","They are not students.","They is not students."],correct:1,
+   why:"La négation se forme avec are not."},
+  {q:"Choose the correct question.",
+   a:["Are you a teacher?","You are a teacher?","Is you a teacher?"],correct:0,
+   why:"Avec you, on utilise are avant le sujet pour poser cette question."}
+ ]
+},
+{
+ title:"Numbers, Dates and Time",
+ objective:"Utiliser les nombres, les dates et demander l'heure en anglais.",
+ content:`
+ <h3>1. Numbers from 1 to 20</h3>
+ <div class="example">
+ 1 — One | 2 — Two | 3 — Three<br>
+ 4 — Four | 5 — Five | 6 — Six<br>
+ 7 — Seven | 8 — Eight | 9 — Nine<br>
+ 10 — Ten | 11 — Eleven | 12 — Twelve<br>
+ 13 — Thirteen | 14 — Fourteen | 15 — Fifteen<br>
+ 16 — Sixteen | 17 — Seventeen | 18 — Eighteen<br>
+ 19 — Nineteen | 20 — Twenty
+ </div>
+ <h3>2. Days of the week</h3>
+ <div class="example">
+ Monday — Lundi<br>
+ Tuesday — Mardi<br>
+ Wednesday — Mercredi<br>
+ Thursday — Jeudi<br>
+ Friday — Vendredi<br>
+ Saturday — Samedi<br>
+ Sunday — Dimanche
+ </div>
+ <h3>3. Months of the year</h3>
+ <p>January, February, March, April, May, June,
+ July, August, September, October, November, December.</p>
+ <h3>4. Asking the time</h3>
+ <div class="example">
+ <strong>What time is it?</strong> — Quelle heure est-il ?<br>
+ <strong>It's seven o'clock.</strong> — Il est sept heures.<br>
+ <strong>It's half past eight.</strong> — Il est huit heures et demie.<br>
+ <strong>It's quarter past nine.</strong> — Il est neuf heures quinze.
+ </div>
+ <h3>5. Talking about dates</h3>
+ <div class="example">
+ <strong>What's the date today?</strong><br>
+ Quelle est la date aujourd'hui ?<br><br>
+ <strong>Today is March 28th.</strong><br>
+ Aujourd'hui, nous sommes le 28 mars.
+ </div>
+ <h3>6. Practice</h3>
+ <p>Dis la date d'aujourd'hui en anglais et essaie de dire
+ l'heure qu'il est.</p>
+ `,
+ questions:[
+  {q:"What is the English word for 15?",
+   a:["Fifty","Fifteen","Five"],correct:1,
+   why:"Fifteen signifie quinze."},
+  {q:"Which day comes after Tuesday?",
+   a:["Thursday","Monday","Wednesday"],correct:2,
+   why:"Wednesday vient après Tuesday."},
+  {q:"What does 'half past eight' mean?",
+   a:["8:30","8:15","9:30"],correct:0,
+   why:"Half past eight correspond à huit heures et demie."},
+  {q:"Which month comes before April?",
+   a:["June","March","May"],correct:1,
+   why:"March est le mois qui précède April."}
+ ]
+}
+];
 
-function openCourse(){
- document.getElementById("homePage").style.display="none";
- document.getElementById("home").style.display="none";
- document.getElementById("coursePage").style.display="block";
- updateProgress();
- window.scrollTo(0,0);
+const finalQuestions=[
+ {q:"Which greeting is used in the morning?",a:["Good morning","Good night","Goodbye"],c:0},
+ {q:"Complete: My name ___ Sarah.",a:["are","am","is"],c:2},
+ {q:"Choose the correct pronoun for Maria.",a:["He","She","They"],c:1},
+ {q:"Complete: They ___ students.",a:["is","are","am"],c:1},
+ {q:"What is 15 in English?",a:["Fifty","Fifteen","Five"],c:1},
+ {q:"Which day follows Friday?",a:["Thursday","Saturday","Sunday"],c:1}
+];
+
+let current=0;
+let quizScore=0;
+let quizAnswered=0;
+let finalScore=0;
+let finalAnswered=0;
+
+function getCompleted(){
+ try{
+  return JSON.parse(localStorage.getItem("savo_a1_completed")||"[]");
+ }catch(e){return [];}
 }
 
-function showHome(){
- document.getElementById("homePage").style.display="block";
- document.getElementById("home").style.display="block";
- document.getElementById("coursePage").style.display="none";
- window.scrollTo(0,0);
-}
-
-function answer(button,isCorrect){
- const question=button.parentElement;
- if(question.dataset.done==="true") return;
-
- question.dataset.done="true";
- answered++;
-
- const buttons=question.querySelectorAll(".answer");
- buttons.forEach(b=>b.disabled=true);
-
- const feedback=question.querySelector(".feedback");
-
- if(isCorrect){
-  score++;
-  button.classList.add("correct");
-  feedback.textContent="Correct! Excellent work.";
-  feedback.style.color="#17643e";
- }else{
-  button.classList.add("wrong");
-  feedback.textContent="Not quite. Relis la leçon et réessaie.";
-  feedback.style.color="#922d2d";
- }
-
- if(answered===3) finishQuiz();
-}
-
-function finishQuiz(){
- const result=document.getElementById("result");
- const percent=Math.round(score/3*100);
-
- if(score>=2){
-  localStorage.setItem("savo_english_lesson1","completed");
-  result.textContent="Bravo ! Tu as obtenu "+score+"/3 ("+percent+"%). Leçon validée !";
- }else{
-  result.textContent="Tu as obtenu "+score+"/3 ("+percent+"%). Révise la leçon et recommence pour la valider.";
- }
-
- document.getElementById("restart").hidden=false;
- updateProgress();
+function saveCompleted(id){
+ const done=getCompleted();
+ if(!done.includes(id))done.push(id);
+ localStorage.setItem("savo_a1_completed",JSON.stringify(done));
 }
 
 function updateProgress(){
- const completed=localStorage.getItem("savo_english_lesson1")==="completed";
- const value=completed?100:0;
-
- document.getElementById("homeProgress").style.width=value+"%";
- document.getElementById("courseProgress").style.width=value+"%";
- document.getElementById("homeProgressText").textContent="Progression : "+value+"%";
- document.getElementById("courseProgressText").textContent=value+"% terminé";
+ const done=getCompleted();
+ const percent=Math.round(done.length/3*100);
+ document.getElementById("progressFill").style.width=percent+"%";
+ document.getElementById("progressText").textContent=done.length+" leçon(s) validée(s) sur 3";
+ document.getElementById("progressPercent").textContent=percent+"%";
+ renderList();
 }
 
-function restartQuiz(){
- score=0;
- answered=0;
-
- document.querySelectorAll(".question").forEach(question=>{
-  question.dataset.done="false";
-  question.querySelectorAll(".answer").forEach(button=>{
-   button.disabled=false;
-   button.classList.remove("correct","wrong");
-  });
-  question.querySelector(".feedback").textContent="";
+function renderList(){
+ const done=getCompleted();
+ const list=document.getElementById("lessonList");
+ list.innerHTML="";
+ lessons.forEach((lesson,i)=>{
+  const item=document.createElement("div");
+  item.className="lesson-item";
+  const info=document.createElement("div");
+  const title=document.createElement("strong");
+  title.textContent="Leçon "+(i+1)+" — "+lesson.title;
+  const status=document.createElement("small");
+  status.textContent=done.includes(i)?"✓ Leçon validée":"Leçon disponible";
+  info.append(title,document.createElement("br"),status);
+  const btn=document.createElement("button");
+  btn.className="dark";
+  btn.textContent=done.includes(i)?"Réviser":"Commencer";
+  btn.onclick=()=>openLesson(i);
+  item.append(info,btn);
+  list.append(item);
  });
-
- document.getElementById("result").textContent="";
- document.getElementById("restart").hidden=true;
+ if(done.length===3){
+  const btn=document.createElement("button");
+  btn.className="primary";
+  btn.style.marginTop="18px";
+  btn.textContent="Passer l'évaluation finale";
+  btn.onclick=startFinal;
+  list.append(btn);
+ }
 }
-updateProgress();
+
+function showSection(name){
+ ["home","learning","evaluation"].forEach(id=>{
+  document.getElementById(id).style.display=id===name?"block":"none";
+ });
+ document.getElementById("hero").style.display=name==="home"?"block":"none";
+ window.scrollTo(0,0);
+}
+
+function home(){
+ showSection("home");
+ updateProgress();
+}
+
+function openLesson(index){
+ current=index;
+ quizScore=0;
+ quizAnswered=0;
+ const lesson=lessons[index];
+ document.getElementById("lessonTag").textContent="LEÇON "+(index+1)+" / 3";
+ document.getElementById("lessonTitle").textContent=lesson.title;
+ document.getElementById("lessonObjective").textContent="Objectif : "+lesson.objective;
+ document.getElementById("lessonContent").innerHTML=lesson.content;
+ document.getElementById("quizResult").textContent="";
+ document.getElementById("retry").hidden=true;
+ renderQuestions();
+ showSection("learning");
+}
+
+function renderQuestions(){
+ const container=document.getElementById("questions");
+ container.innerHTML="";
+ lessons[current].questions.forEach((q,i)=>{
+  const block=document.createElement("div");
+  block.className="question";
+  const title=document.createElement("p");
+  title.textContent=(i+1)+". "+q.q;
+  const options=document.createElement("div");
+  options.className="options";
+  const feedback=document.createElement("div");
+  feedback.className="feedback";
+  q.a.forEach((answer,j)=>{
+   const btn=document.createElement("button");
+   btn.className="option";
+   btn.textContent=answer;
+   btn.onclick=()=>checkAnswer(btn,j,q,options,feedback);
+   options.append(btn);
+  });
+  block.append(title,options,feedback);
+  container.append(block);
+ });
+}
+
+function checkAnswer(btn,index,q,options,feedback){
+ if(btn.disabled)return;
+ options.querySelectorAll("button").forEach(b=>b.disabled=true);
+ quizAnswered++;
+ if(index===q.correct){
+  quizScore++;
+  btn.classList.add("correct");
+  feedback.textContent="Correct ! "+q.why;
+  feedback.style.color="var(--green)";
+ }else{
+  btn.classList.add("wrong");
+  options.children[q.correct].classList.add("correct");
+  feedback.textContent="Incorrect. "+q.why;
+  feedback.style.color="#922d2d";
+ }
+ if(quizAnswered===lessons[current].questions.length){
+  const passed=quizScore>=3;
+  document.getElementById("quizResult").textContent=
+   "Résultat : "+quizScore+"/"+quizAnswered+
+   ". "+(passed?"Leçon validée !":"Il faut obtenir au moins 3 bonnes réponses pour valider.");
+  if(passed)saveCompleted(current);
+  document.getElementById("retry").hidden=false;
+  updateProgress();
+ }
+}
+
+function retryQuiz(){
+ quizScore=0;
+ quizAnswered=0;
+ document.getElementById("quizResult").textContent="";
+ document.getElementById("retry").hidden=true;
+ renderQuestions();
+}
+
+function nextLesson(){
+ if(current<2)openLesson(current+1);
+ else if(getCompleted().length===3)startFinal();
+ else home();
+}
+
+function previousLesson(){
+ if(current>0)openLesson(current-1);
+ else home();
+}
+
+function startFinal(){
+ if(getCompleted().length<3){
+  alert("Termine et valide les trois leçons avant l'évaluation.");
+  return;
+ }
+ finalScore=0;
+ finalAnswered=0;
+ document.getElementById("finalResult").textContent="";
+ document.getElementById("finalRetry").hidden=true;
+ renderFinal();
+ showSection("evaluation");
+}
+
+function renderFinal(){
+ const container=document.getElementById("finalQuestions");
+ container.innerHTML="";
+ finalQuestions.forEach((q,i)=>{
+  const block=document.createElement("div");
+  block.className="question";
+  const title=document.createElement("p");
+  title.textContent=(i+1)+". "+q.q;
+  const options=document.createElement("div");
+  options.className="options";
+  const feedback=document.createElement("div");
+  feedback.className="feedback";
+  q.a.forEach((answer,j)=>{
+   const btn=document.createElement("button");
+   btn.className="option";
+   btn.textContent=answer;
+   btn.onclick=()=>{
+    if(btn.disabled)return;
+    options.querySelectorAll("button").forEach(b=>b.disabled=true);
+    finalAnswered++;
+    if(j===q.c){
+     finalScore++;
+     btn.classList.add("correct");
+     feedback.textContent="Correct !";
+     feedback.style.color="var(--green)";
+    }else{
+     btn.classList.add("wrong");
+     options.children[q.c].classList.add("correct");
+     feedback.textContent="Incorrect. Revois cette notion.";
+    }
+    if(finalAnswered===finalQuestions.length){
+     const percent=Math.round(finalScore/finalQuestions.length*100);
+     document.getElementById("finalResult").textContent=
+      "Résultat final : "+finalScore+"/6 ("+percent+"%). "+
+      (percent>=70?"Module réussi !":"Continue tes révisions avant de recommencer.");
+     if(percent>=70){
+      localStorage.setItem("savo_a1_module1_passed","true");
+     }
+     document.getElementById("finalRetry").hidden=false;
+    }
+   };
+   options.append(btn);
+  });
+  block.append(title,options,feedback);
+  container.append(block);
+ });
+}
+
+home();
 </script>
 
 </body>
-  </html>
-     
+ </html>
+ 
