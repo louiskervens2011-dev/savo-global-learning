@@ -2,386 +2,273 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102b50">
-  <title>Savo Global Learning</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b50">
+<title>Savo Global Learning</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #172b46;
-    }
-
-    header {
-      background: #102b50;
-      color: white;
-      padding: 20px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .logo span {
-      color: #55c5ed;
-    }
-
-    nav {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    .hero {
-      background: linear-gradient(130deg, #102b50, #17638c);
-      color: white;
-      padding: 65px 7%;
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 6vw, 48px);
-      max-width: 650px;
-      margin-bottom: 18px;
-    }
-
-    .hero p {
-      color: #d9eaf5;
-      max-width: 540px;
-      line-height: 1.7;
-      margin-bottom: 25px;
-    }
-
-    .primary-btn {
-      background: #55c5ed;
-      color: #102b50;
-      padding: 13px 22px;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    main {
-      max-width: 1100px;
-      margin: auto;
-      padding: 40px 6%;
-    }
-
-    .section-title {
-      margin-bottom: 22px;
-    }
-
-    .section-title h2 {
-      font-size: 25px;
-      margin-bottom: 8px;
-    }
-
-    .section-title p {
-      color: #718096;
-      font-size: 14px;
-    }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 12px;
-      margin-bottom: 45px;
-    }
-
-    .category {
-      background: white;
-      padding: 20px 12px;
-      border-radius: 12px;
-      text-align: center;
-      border: 1px solid #e4eaf1;
-      cursor: pointer;
-      font-weight: bold;
-      color: #254465;
-    }
-
-    .category.active {
-      background: #e1f4fc;
-      border-color: #55c5ed;
-    }
-
-    .search {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #dce4ed;
-      border-radius: 9px;
-      margin-bottom: 25px;
-      font-size: 15px;
-    }
-
-    .courses {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-
-    .course {
-      background: white;
-      border: 1px solid #e6ebf1;
-      border-radius: 13px;
-      padding: 22px;
-    }
-
-    .course-icon {
-      font-size: 30px;
-      margin-bottom: 15px;
-    }
-
-    .course small {
-      color: #1685ae;
-      font-weight: bold;
-    }
-
-    .course h3 {
-      margin: 10px 0;
-    }
-
-    .course p {
-      color: #718096;
-      font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
-
-    .course button {
-      border: none;
-      background: #102b50;
-      color: white;
-      padding: 11px 15px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-
-    .empty {
-      color: #718096;
-      padding: 20px 0;
-      display: none;
-    }
-
-    footer {
-      background: #102b50;
-      color: #d9eaf5;
-      padding: 28px 6%;
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 18px 5%;
-      }
-
-      nav {
-        gap: 13px;
-      }
-
-      .hero {
-        padding: 50px 6%;
-      }
-
-      main {
-        padding: 32px 5%;
-      }
-    }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172b46}
+header{background:#102b50;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#55c5ed}
+nav a{color:white;text-decoration:none;margin-left:16px;font-size:13px}
+.hero{background:linear-gradient(130deg,#102b50,#17638c);color:white;padding:55px 7%}
+.hero h1{font-size:clamp(28px,5vw,43px);max-width:600px;margin-bottom:15px}
+.hero p{line-height:1.7;color:#d9eaf5;max-width:550px;margin-bottom:20px}
+button{cursor:pointer;border:0;border-radius:8px;padding:12px 17px;font-weight:bold}
+.primary{background:#55c5ed;color:#102b50}
+main{max-width:950px;margin:auto;padding:35px 5%}
+h2{margin-bottom:10px}
+.muted{color:#718096;font-size:14px;line-height:1.6}
+.course-card,.lesson-card,.lesson-content,.quiz,.progress-card{background:white;border:1px solid #e3eaf1;border-radius:12px;padding:20px;margin-top:18px}
+.course-card h3{margin:12px 0}
+.course-card p{margin:10px 0 17px}
+.tag{font-size:12px;color:#1685ae;font-weight:bold}
+#coursePage{display:none}
+.back{background:#e6edf5;color:#173452;margin-bottom:20px}
+.progress-track{height:9px;background:#e8edf3;border-radius:10px;margin:12px 0;overflow:hidden}
+.progress-fill{height:100%;width:0;background:#22a477;transition:width .3s}
+.lesson-content h3{margin:18px 0 10px}
+.lesson-content p{line-height:1.7;margin:9px 0}
+.example{background:#eef7fc;border-left:4px solid #55c5ed;padding:14px;border-radius:6px;margin:12px 0;line-height:1.8}
+.question{padding:15px 0;border-bottom:1px solid #e5eaf0}
+.question p{font-weight:bold;margin-bottom:10px}
+.answer{display:block;width:100%;text-align:left;background:#f1f4f8;color:#173452;margin:7px 0}
+.answer:disabled{opacity:.8;cursor:default}
+.answer.correct{background:#d8f5e7;color:#17643e}
+.answer.wrong{background:#fde2e2;color:#922d2d}
+.feedback{font-size:13px;margin-top:8px}
+#result{margin-top:18px;font-weight:bold;line-height:1.7}
+.secondary{background:#102b50;color:white;margin-top:15px}
+footer{background:#102b50;color:white;text-align:center;padding:25px;font-size:13px;line-height:1.8}
+[hidden]{display:none!important}
+@media(max-width:520px){
+ header{padding:16px 5%}
+ nav a{margin-left:8px;font-size:11px}
+ .hero{padding:42px 6%}
+ main{padding:28px 5%}
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">SAVO<span>.</span></div>
+<header>
+ <div class="logo">SAVO<span>.</span></div>
+ <nav>
+  <a href="#home" onclick="showHome()">Accueil</a>
+  <a href="#courses" onclick="showHome()">Cours</a>
+ </nav>
+</header>
 
-    <nav>
-      <a href="#home">Accueil</a>
-      <a href="#categories">Catégories</a>
-      <a href="#courses">Cours</a>
-    </nav>
-  </header>
+<section class="hero" id="home">
+ <h1>Learn without limits. Grow without borders.</h1>
+ <p>Découvrez de nouvelles connaissances, développez vos compétences et construisez votre avenir avec Savo Global Learning.</p>
+ <button class="primary" onclick="openCourse()">Commencer à apprendre</button>
+</section>
 
-  <section class="hero" id="home">
-    <h1>Learn without limits. Grow without borders.</h1>
+<main id="homePage">
+ <h2>Nos formations</h2>
+ <p class="muted">Choisissez un parcours pour développer vos connaissances.</p>
 
-    <p>
-      Découvrez de nouvelles connaissances,
-      développez vos compétences et construisez
-      votre avenir avec Savo Global Learning.
-    </p>
+ <article class="course-card">
+  <div style="font-size:32px">🌎</div>
+  <span class="tag">LANGUES · DÉBUTANT</span>
+  <h3>English for Beginners</h3>
+  <p class="muted">Apprenez les bases de l'anglais avec des leçons progressives et des exercices interactifs.</p>
+  <div class="progress-track">
+   <div class="progress-fill" id="homeProgress"></div>
+  </div>
+  <p class="muted" id="homeProgressText">Progression : 0%</p>
+  <button class="secondary" onclick="openCourse()">Accéder au cours</button>
+ </article>
+</main>
 
-    <button class="primary-btn"
-      onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
-      Explorer les cours
-    </button>
-  </section>
+<main id="coursePage">
+ <button class="back" onclick="showHome()">← Retour aux formations</button>
 
-  <main>
+ <span class="tag">PARCOURS D'ANGLAIS</span>
+ <h2 style="margin-top:10px">English for Beginners 🇬🇧</h2>
+ <p class="muted">Module 1 : Basic English</p>
 
-    <section id="categories">
-      <div class="section-title">
-        <h2>Explorez nos domaines</h2>
-        <p>Découvrez les univers de connaissance.</p>
-      </div>
+ <div class="progress-card">
+  <strong>Ta progression</strong>
+  <div class="progress-track">
+   <div class="progress-fill" id="courseProgress"></div>
+  </div>
+  <p class="muted" id="courseProgressText">0% terminé</p>
+ </div>
 
-      <div class="categories">
-        <button class="category active" data-category="all">🌍 Tout</button>
-        <button class="category" data-category="academic">📚 Académique</button>
-        <button class="category" data-category="technology">💻 Technologie</button>
-        <button class="category" data-category="business">💼 Business</button>
-        <button class="category" data-category="languages">🌐 Langues</button>
-      </div>
-    </section>
+ <section class="lesson-card">
+  <span class="tag">LEÇON 01 · DISPONIBLE</span>
+  <h3 style="margin:10px 0">Introducing yourself</h3>
+  <p class="muted">Apprends à saluer une personne et à te présenter en anglais.</p>
+ </section>
 
-    <section id="courses">
-      <div class="section-title">
-        <h2>Découvrez nos cours</h2>
-        <p>Commencez votre parcours d'apprentissage.</p>
-      </div>
+ <section class="lesson-content">
+  <h3>1. Greetings — Les salutations</h3>
+  <p>Voici quelques expressions essentielles pour commencer une conversation.</p>
 
-      <input
-        class="search"
-        id="search"
-        type="search"
-        placeholder="Rechercher un cours..."
-        aria-label="Rechercher un cours"
-      >
+  <div class="example">
+   <strong>Hello!</strong> — Bonjour !<br>
+   <strong>Good morning!</strong> — Bonjour (le matin).<br>
+   <strong>Good afternoon!</strong> — Bonjour (l'après-midi).<br>
+   <strong>Good evening!</strong> — Bonsoir.<br>
+   <strong>Goodbye!</strong> — Au revoir.
+  </div>
 
-      <div class="courses" id="course-list">
+  <h3>2. Introducing yourself — Se présenter</h3>
+  <p>Pour dire ton nom, tu peux utiliser cette expression :</p>
 
-        <article class="course" data-category="academic">
-          <div class="course-icon">📐</div>
-          <small>ACADÉMIQUE</small>
-          <h3>Mathématiques</h3>
-          <p>Développez votre raisonnement et vos compétences mathématiques.</p>
-          <button onclick="startCourse('Mathématiques')">Découvrir</button>
-        </article>
+  <div class="example">
+   <strong>My name is Louis.</strong><br>
+   Je m'appelle Louis.<br><br>
+   <strong>I am from Haiti.</strong><br>
+   Je viens d'Haïti.<br><br>
+   <strong>Nice to meet you!</strong><br>
+   Enchanté(e) !
+  </div>
 
-        <article class="course" data-category="technology">
-          <div class="course-icon">💻</div>
-          <small>TECHNOLOGIE</small>
-          <h3>Programmation</h3>
-          <p>Découvrez les bases du développement informatique.</p>
-          <button onclick="startCourse('Programmation')">Découvrir</button>
-        </article>
+  <h3>3. Everyday conversation</h3>
+  <div class="example">
+   <strong>Question:</strong> How are you?<br>
+   Comment vas-tu ?<br><br>
+   <strong>Answer:</strong> I'm fine, thank you.<br>
+   Je vais bien, merci.
+  </div>
+ </section>
 
-        <article class="course" data-category="business">
-          <div class="course-icon">📊</div>
-          <small>BUSINESS</small>
-          <h3>Marketing digital</h3>
-          <p>Découvrez les fondamentaux du marketing numérique.</p>
-          <button onclick="startCourse('Marketing digital')">Découvrir</button>
-        </article>
+ <section class="quiz">
+  <span class="tag">ÉVALUATION</span>
+  <h3 style="margin:10px 0">Test your knowledge!</h3>
+  <p class="muted">Réponds aux trois questions pour vérifier tes connaissances.</p>
 
-        <article class="course" data-category="languages">
-          <div class="course-icon">🌎</div>
-          <small>LANGUES</small>
-          <h3>Anglais</h3>
-          <p>Développez progressivement votre capacité à communiquer en anglais.</p>
-          <button onclick="startCourse('Anglais')">Découvrir</button>
-        </article>
+  <div class="question" data-done="false">
+   <p>1. Que signifie « Good morning » ?</p>
+   <button class="answer" onclick="answer(this,true)">Bonjour (le matin)</button>
+   <button class="answer" onclick="answer(this,false)">Bonne nuit</button>
+   <button class="answer" onclick="answer(this,false)">Au revoir</button>
+   <div class="feedback"></div>
+  </div>
 
-      </div>
+  <div class="question" data-done="false">
+   <p>2. Comment dit-on « Je m'appelle Louis » ?</p>
+   <button class="answer" onclick="answer(this,false)">I am fine.</button>
+   <button class="answer" onclick="answer(this,true)">My name is Louis.</button>
+   <button class="answer" onclick="answer(this,false)">Good morning.</button>
+   <div class="feedback"></div>
+  </div>
 
-      <p class="empty" id="empty">
-        Aucun cours correspondant à votre recherche.
-      </p>
-    </section>
+  <div class="question" data-done="false">
+   <p>3. Quelle réponse convient à « How are you? »</p>
+   <button class="answer" onclick="answer(this,false)">Goodbye!</button>
+   <button class="answer" onclick="answer(this,true)">I'm fine, thank you.</button>
+   <button class="answer" onclick="answer(this,false)">My name is Louis.</button>
+   <div class="feedback"></div>
+  </div>
 
-  </main>
+  <div id="result" aria-live="polite"></div>
+  <button class="secondary" id="restart" onclick="restartQuiz()" hidden>Recommencer le quiz</button>
+ </section>
+</main>
 
-  <footer>
-    <strong>SAVO GLOBAL LEARNING</strong>
-    <br>
-    Education without borders.
-    <br>
-    © 2026 Savo. Tous droits réservés.
-  </footer>
+<footer>
+ <strong>SAVO GLOBAL LEARNING</strong><br>
+ Education without borders.<br>
+ © 2026 Savo. Tous droits réservés.
+</footer>
 
-  <script>
-    const categoryButtons =
-      document.querySelectorAll(".category");
+<script>
+let score = 0;
+let answered = 0;
 
-    const courses =
-      document.querySelectorAll(".course");
+function openCourse(){
+ document.getElementById("homePage").style.display="none";
+ document.getElementById("home").style.display="none";
+ document.getElementById("coursePage").style.display="block";
+ updateProgress();
+ window.scrollTo(0,0);
+}
 
-    const search =
-      document.getElementById("search");
+function showHome(){
+ document.getElementById("homePage").style.display="block";
+ document.getElementById("home").style.display="block";
+ document.getElementById("coursePage").style.display="none";
+ window.scrollTo(0,0);
+}
 
-    let selectedCategory = "all";
+function answer(button,isCorrect){
+ const question=button.parentElement;
+ if(question.dataset.done==="true") return;
 
-    function filterCourses() {
-      const query = search.value.toLowerCase();
-      let visible = 0;
+ question.dataset.done="true";
+ answered++;
 
-      courses.forEach(course => {
-        const category = course.dataset.category;
-        const content = course.textContent.toLowerCase();
+ const buttons=question.querySelectorAll(".answer");
+ buttons.forEach(b=>b.disabled=true);
 
-        const categoryMatch =
-          selectedCategory === "all" ||
-          category === selectedCategory;
+ const feedback=question.querySelector(".feedback");
 
-        const searchMatch = content.includes(query);
+ if(isCorrect){
+  score++;
+  button.classList.add("correct");
+  feedback.textContent="Correct! Excellent work.";
+  feedback.style.color="#17643e";
+ }else{
+  button.classList.add("wrong");
+  feedback.textContent="Not quite. Relis la leçon et réessaie.";
+  feedback.style.color="#922d2d";
+ }
 
-        const show = categoryMatch && searchMatch;
+ if(answered===3) finishQuiz();
+}
 
-        course.style.display = show ? "block" : "none";
+function finishQuiz(){
+ const result=document.getElementById("result");
+ const percent=Math.round(score/3*100);
 
-        if (show) visible++;
-      });
+ if(score>=2){
+  localStorage.setItem("savo_english_lesson1","completed");
+  result.textContent="Bravo ! Tu as obtenu "+score+"/3 ("+percent+"%). Leçon validée !";
+ }else{
+  result.textContent="Tu as obtenu "+score+"/3 ("+percent+"%). Révise la leçon et recommence pour la valider.";
+ }
 
-      document.getElementById("empty").style.display =
-        visible === 0 ? "block" : "none";
-    }
+ document.getElementById("restart").hidden=false;
+ updateProgress();
+}
 
-    categoryButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        categoryButtons.forEach(item =>
-          item.classList.remove("active")
-        );
+function updateProgress(){
+ const completed=localStorage.getItem("savo_english_lesson1")==="completed";
+ const value=completed?100:0;
 
-        button.classList.add("active");
+ document.getElementById("homeProgress").style.width=value+"%";
+ document.getElementById("courseProgress").style.width=value+"%";
+ document.getElementById("homeProgressText").textContent="Progression : "+value+"%";
+ document.getElementById("courseProgressText").textContent=value+"% terminé";
+}
 
-        selectedCategory = button.dataset.category;
+function restartQuiz(){
+ score=0;
+ answered=0;
 
-        filterCourses();
-      });
-    });
+ document.querySelectorAll(".question").forEach(question=>{
+  question.dataset.done="false";
+  question.querySelectorAll(".answer").forEach(button=>{
+   button.disabled=false;
+   button.classList.remove("correct","wrong");
+  });
+  question.querySelector(".feedback").textContent="";
+ });
 
-    search.addEventListener("input", filterCourses);
-
-    function startCourse(name) {
-      alert(
-        "Bienvenue dans le cours : " + name +
-        "\n\nLe contenu pédagogique sera ajouté dans une prochaine version de Savo."
-      );
-    }
-  </script>
+ document.getElementById("result").textContent="";
+ document.getElementById("restart").hidden=true;
+}
+updateProgress();
+</script>
 
 </body>
   </html>
-  
+     
