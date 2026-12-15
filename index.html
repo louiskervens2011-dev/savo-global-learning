@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b50">
+  <title>Savo Global Learning</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #172b46;
+    }
+
+    header {
+      background: #102b50;
+      color: white;
+      padding: 20px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #55c5ed;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(130deg, #102b50, #17638c);
+      color: white;
+      padding: 65px 7%;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      max-width: 650px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: #d9eaf5;
+      max-width: 540px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .primary-btn {
+      background: #55c5ed;
+      color: #102b50;
+      padding: 13px 22px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 6%;
+    }
+
+    .section-title {
+      margin-bottom: 22px;
+    }
+
+    .section-title h2 {
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #718096;
+      font-size: 14px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 12px;
+      margin-bottom: 45px;
+    }
+
+    .category {
+      background: white;
+      padding: 20px 12px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #e4eaf1;
+      cursor: pointer;
+      font-weight: bold;
+      color: #254465;
+    }
+
+    .category.active {
+      background: #e1f4fc;
+      border-color: #55c5ed;
+    }
+
+    .search {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #dce4ed;
+      border-radius: 9px;
+      margin-bottom: 25px;
+      font-size: 15px;
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .course {
+      background: white;
+      border: 1px solid #e6ebf1;
+      border-radius: 13px;
+      padding: 22px;
+    }
+
+    .course-icon {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .course small {
+      color: #1685ae;
+      font-weight: bold;
+    }
+
+    .course h3 {
+      margin: 10px 0;
+    }
+
+    .course p {
+      color: #718096;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .course button {
+      border: none;
+      background: #102b50;
+      color: white;
+      padding: 11px 15px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .empty {
+      color: #718096;
+      padding: 20px 0;
+      display: none;
+    }
+
+    footer {
+      background: #102b50;
+      color: #d9eaf5;
+      padding: 28px 6%;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 18px 5%;
+      }
+
+      nav {
+        gap: 13px;
+      }
+
+      .hero {
+        padding: 50px 6%;
+      }
+
+      main {
+        padding: 32px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">SAVO<span>.</span></div>
+
+    <nav>
+      <a href="#home">Accueil</a>
+      <a href="#categories">Catégories</a>
+      <a href="#courses">Cours</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Learn without limits. Grow without borders.</h1>
+
+    <p>
+      Découvrez de nouvelles connaissances,
+      développez vos compétences et construisez
+      votre avenir avec Savo Global Learning.
+    </p>
+
+    <button class="primary-btn"
+      onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+      Explorer les cours
+    </button>
+  </section>
+
+  <main>
+
+    <section id="categories">
+      <div class="section-title">
+        <h2>Explorez nos domaines</h2>
+        <p>Découvrez les univers de connaissance.</p>
+      </div>
+
+      <div class="categories">
+        <button class="category active" data-category="all">🌍 Tout</button>
+        <button class="category" data-category="academic">📚 Académique</button>
+        <button class="category" data-category="technology">💻 Technologie</button>
+        <button class="category" data-category="business">💼 Business</button>
+        <button class="category" data-category="languages">🌐 Langues</button>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="section-title">
+        <h2>Découvrez nos cours</h2>
+        <p>Commencez votre parcours d'apprentissage.</p>
+      </div>
+
+      <input
+        class="search"
+        id="search"
+        type="search"
+        placeholder="Rechercher un cours..."
+        aria-label="Rechercher un cours"
+      >
+
+      <div class="courses" id="course-list">
+
+        <article class="course" data-category="academic">
+          <div class="course-icon">📐</div>
+          <small>ACADÉMIQUE</small>
+          <h3>Mathématiques</h3>
+          <p>Développez votre raisonnement et vos compétences mathématiques.</p>
+          <button onclick="startCourse('Mathématiques')">Découvrir</button>
+        </article>
+
+        <article class="course" data-category="technology">
+          <div class="course-icon">💻</div>
+          <small>TECHNOLOGIE</small>
+          <h3>Programmation</h3>
+          <p>Découvrez les bases du développement informatique.</p>
+          <button onclick="startCourse('Programmation')">Découvrir</button>
+        </article>
+
+        <article class="course" data-category="business">
+          <div class="course-icon">📊</div>
+          <small>BUSINESS</small>
+          <h3>Marketing digital</h3>
+          <p>Découvrez les fondamentaux du marketing numérique.</p>
+          <button onclick="startCourse('Marketing digital')">Découvrir</button>
+        </article>
+
+        <article class="course" data-category="languages">
+          <div class="course-icon">🌎</div>
+          <small>LANGUES</small>
+          <h3>Anglais</h3>
+          <p>Développez progressivement votre capacité à communiquer en anglais.</p>
+          <button onclick="startCourse('Anglais')">Découvrir</button>
+        </article>
+
+      </div>
+
+      <p class="empty" id="empty">
+        Aucun cours correspondant à votre recherche.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>SAVO GLOBAL LEARNING</strong>
+    <br>
+    Education without borders.
+    <br>
+    © 2026 Savo. Tous droits réservés.
+  </footer>
+
+  <script>
+    const categoryButtons =
+      document.querySelectorAll(".category");
+
+    const courses =
+      document.querySelectorAll(".course");
+
+    const search =
+      document.getElementById("search");
+
+    let selectedCategory = "all";
+
+    function filterCourses() {
+      const query = search.value.toLowerCase();
+      let visible = 0;
+
+      courses.forEach(course => {
+        const category = course.dataset.category;
+        const content = course.textContent.toLowerCase();
+
+        const categoryMatch =
+          selectedCategory === "all" ||
+          category === selectedCategory;
+
+        const searchMatch = content.includes(query);
+
+        const show = categoryMatch && searchMatch;
+
+        course.style.display = show ? "block" : "none";
+
+        if (show) visible++;
+      });
+
+      document.getElementById("empty").style.display =
+        visible === 0 ? "block" : "none";
+    }
+
+    categoryButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        categoryButtons.forEach(item =>
+          item.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.category;
+
+        filterCourses();
+      });
+    });
+
+    search.addEventListener("input", filterCourses);
+
+    function startCourse(name) {
+      alert(
+        "Bienvenue dans le cours : " + name +
+        "\n\nLe contenu pédagogique sera ajouté dans une prochaine version de Savo."
+      );
+    }
+  </script>
+
+</body>
+  </html>
+  
