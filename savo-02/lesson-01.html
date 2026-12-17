@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b35">
+  <meta name="description" content="Learn English greetings and introductions with SAVO.">
+  <title>Lesson 01 | SAVO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+  <header class="dashboard-header">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-icon">S</span>
+      <span>SAVO</span>
+    </a>
+    <span class="version">LESSON 01</span>
+  </header>
+
+  <main class="dashboard-main">
+
+    <section class="dashboard-welcome">
+      <span class="eyebrow">ENGLISH FOUNDATIONS · A1</span>
+      <h1>Greetings and Introductions</h1>
+      <p>Learn how to greet people, introduce yourself and start a conversation in English.</p>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <h2>Learning Objectives</h2>
+      </div>
+
+      <article class="stat-card">
+        <p>By the end of this lesson, you will be able to:</p>
+        <p>✓ Greet someone in English.</p>
+        <p>✓ Introduce yourself.</p>
+        <p>✓ Ask someone's name.</p>
+        <p>✓ Respond to a simple greeting.</p>
+      </article>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <h2>01. Essential Vocabulary</h2>
+        <span>Learn these expressions</span>
+      </div>
+
+      <article class="stat-card">
+        <span>GREETING</span>
+        <h3>Hello</h3>
+        <p>Bonjour / Salut</p>
+      </article>
+
+      <article class="stat-card">
+        <span>GREETING</span>
+        <h3>Good morning</h3>
+        <p>Bonjour (le matin)</p>
+      </article>
+
+      <article class="stat-card">
+        <span>GREETING</span>
+        <h3>Good afternoon</h3>
+        <p>Bonjour (l'après-midi)</p>
+      </article>
+
+      <article class="stat-card">
+        <span>INTRODUCTION</span>
+        <h3>My name is...</h3>
+        <p>Je m'appelle...</p>
+      </article>
+
+      <article class="stat-card">
+        <span>QUESTION</span>
+        <h3>What's your name?</h3>
+        <p>Comment t'appelles-tu ?</p>
+      </article>
+
+      <article class="stat-card">
+        <span>RESPONSE</span>
+        <h3>Nice to meet you.</h3>
+        <p>Enchanté(e).</p>
+      </article>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <h2>02. Example Conversation</h2>
+      </div>
+
+      <article class="stat-card">
+        <p><strong>Anna:</strong> Hello! What's your name?</p>
+        <p><strong>David:</strong> Hi! My name is David. What's your name?</p>
+        <p><strong>Anna:</strong> My name is Anna.</p>
+        <p><strong>David:</strong> Nice to meet you!</p>
+        <p><strong>Anna:</strong> Nice to meet you too!</p>
+      </article>
+
+      <article class="stat-card">
+        <span>FRENCH TRANSLATION</span>
+        <p><strong>Anna :</strong> Bonjour ! Comment t'appelles-tu ?</p>
+        <p><strong>David :</strong> Salut ! Je m'appelle David. Et toi ?</p>
+        <p><strong>Anna :</strong> Je m'appelle Anna.</p>
+        <p><strong>David :</strong> Enchanté !</p>
+        <p><strong>Anna :</strong> Enchantée également !</p>
+      </article>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <h2>03. Knowledge Check</h2>
+        <span>Mini Quiz</span>
+      </div>
+
+      <article class="stat-card">
+        <p><strong>Question 1:</strong> How do you say "Je m'appelle David" in English?</p>
+
+        <label>
+          <input type="radio" name="answer" value="a">
+          I am David name.
+        </label>
+
+        <p></p>
+
+        <label>
+          <input type="radio" name="answer" value="b">
+          My name is David.
+        </label>
+
+        <p></p>
+
+        <label>
+          <input type="radio" name="answer" value="c">
+          What is David?
+        </label>
+
+        <p></p>
+
+        <button id="checkAnswer" type="button">Check Answer</button>
+
+        <p id="quizFeedback" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="dashboard-section">
+      <article class="recommendation-card">
+        <span>LESSON COMPLETION</span>
+        <h3>Keep learning!</h3>
+        <p>Complete the vocabulary and quiz before moving to the next lesson.</p>
+        <a href="course.html">Back to English Foundations</a>
+      </article>
+    </section>
+
+  </main>
+
+  <footer>© 2026 SAVO Global Learning</footer>
+
+  <script>
+    const checkButton = document.getElementById("checkAnswer");
+    const feedback = document.getElementById("quizFeedback");
+
+    checkButton.addEventListener("click", () => {
+      const selected = document.querySelector(
+        'input[name="answer"]:checked'
+      );
+
+      if (!selected) {
+        feedback.textContent = "Please select an answer first.";
+        return;
+      }
+
+      if (selected.value === "b") {
+        feedback.textContent = "Correct! Excellent work!";
+      } else {
+        feedback.textContent = "Not quite. Try again!";
+      }
+    });
+  </script>
+
+</body>
+  </html>
+  
