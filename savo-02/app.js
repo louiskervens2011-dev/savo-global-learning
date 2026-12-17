@@ -1,20 +1,10 @@
 
-/* SAVO 0.2 — APPLICATION */
-
 document.addEventListener("DOMContentLoaded", () => {
+  const exploreButton = document.getElementById("exploreButton");
 
-  const exploreButton =
-    document.getElementById("exploreButton");
-
-  const features =
-    document.getElementById("features");
-
-  if (exploreButton && features) {
+  if (exploreButton) {
     exploreButton.addEventListener("click", () => {
-      features.scrollIntoView({
-        behavior: "smooth"
-      });
+      window.location.href = "dashboard.html";
     });
   }
-
 });
