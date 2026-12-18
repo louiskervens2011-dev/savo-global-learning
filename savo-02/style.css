@@ -424,3 +424,43 @@ footer {
   }
      }
      
+/* SAVO 0.2 - Main Navigation */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  margin: 0 auto;
+  max-width: 900px;
+}
+
+.main-nav a {
+  color: #aebbd3;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: #ffffff;
+  background: #263b70;
+}
+
+@media (max-width: 480px) {
+  .main-nav {
+    gap: 5px;
+    padding: 12px 8px;
+  }
+
+  .main-nav a {
+    font-size: 12px;
+    padding: 10px 11px;
+  }
+   }
